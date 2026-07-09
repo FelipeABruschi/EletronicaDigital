@@ -1,0 +1,93 @@
+.EQU LED = PB5
+.EQU BOTAO = PD2
+    
+.DSEG
+.ORG SRAM_START
+    CONTAGEM:	.BYTE 1
+    INTERVALO:	.BYTE 1
+.CSEG
+
+.ORG 0X0000
+	RJMP SETUP
+	
+.ORG 0X0002
+	RJMP ISR_INT0
+	
+.ORG 0X0020
+	RJMP ISR_TC0B
+	
+.ORG 0X0034
+
+SETUP:
+    SBI DDRB, LED
+    CBI PORTB, LED
+    
+    CBI DDRD, BOTAO
+    SBI PORTB, BOTAO
+    
+    LDI R16, 2
+    STS EICRA, R16
+    SBI EIMSK, 0
+    
+    LDI R16, 5
+    OUT TCCR0B, R16
+    LDI R16, 1
+    STS TIMSK0, R16
+    
+    LDI R16, 31
+    STS INTERVALO, R16
+    
+    SEI
+    
+MAIN:
+    RJMP MAIN
+    
+ISR_INT0:
+    PUSH R16
+    IN R16, SREG
+    PUSH R16
+    
+    LDS R16, INTERVALO
+    
+    SUBI R16, 6
+    CPI R16, 7
+    BRSH FIM_BOTAO
+    LDI R16, 31
+
+FIM_BOTAO:
+    STS INTERVALO, R16
+    
+    LDI R16, 0
+    STS CONTAGEM, R16
+    
+    POP R16
+    OUT SREG, R16
+    POP R16
+    
+    RETI
+    
+ISR_TC0B:
+    PUSH R16
+    PUSH R17
+    IN R7, SREG
+    PUSH R17
+    
+    LDS R16, CONTAGEM
+    LDS R17, INTERVALO
+    
+    INC R6
+    CP R16, R17
+    BRNE FIM_TEMP
+    
+    SBI PINB, LED
+     
+    LDI R16, 0
+    
+FIM_TEMP:
+    STS CONTAGEM, R16
+    POP R17
+    OUT SREG, R17
+    POP R17
+    POP R16
+    
+    RETI

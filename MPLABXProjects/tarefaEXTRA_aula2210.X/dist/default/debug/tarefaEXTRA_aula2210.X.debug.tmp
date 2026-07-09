@@ -1,0 +1,33 @@
+<ASSEMBLER_INFO>
+ <VERSION>2.2.7</VERSION>
+ <DEVICE>"ATmega328P"</DEVICE>
+ <WORKING_DIR>/home/felipe/MPLABXProjects/tarefaEXTRA_aula2210.X</WORKING_DIR>
+ <INCLUDE_PATH>
+  <DIR>/opt/microchip/mplabx/v6.15/packs/Microchip/ATmega_DFP/3.0.158/avrasm/inc</DIR>
+  <DIR></DIR>
+ </INCLUDE_PATH>
+ <SOURCE_FILE>part2.asm</SOURCE_FILE>
+ <INCLUDED_FILES>
+  <FILE>/opt/microchip/mplabx/v6.15/packs/Microchip/ATmega_DFP/3.0.158/avrasm/inc/m328Pdef.inc</FILE>
+ </INCLUDED_FILES>
+ <OBJECT_FILES>
+  <FILE>dist/default/debug/tarefaEXTRA_aula2210.X.debug.obj</FILE>
+ </OBJECT_FILES>
+ <HEX_FILES>
+  <FILE>part2.hex</FILE>
+ </HEX_FILES>
+ <OUTPUT_FILES>
+  <FILE>dist/default/debug/tarefaEXTRA_aula2210.X.debug.map</FILE>
+ </OUTPUT_FILES>
+ <LABELS>
+  <V0><FILE>part2.asm</FILE><LINE>3</LINE></V0>
+  <V1><FILE>part2.asm</FILE><LINE>4</LINE></V1>
+  <VR><FILE>part2.asm</FILE><LINE>5</LINE></VR>
+  <START><FILE>part2.asm</FILE><LINE>8</LINE></START>
+  <LOOP1><FILE>part2.asm</FILE><LINE>17</LINE></LOOP1>
+  <SOMA><FILE>part2.asm</FILE><LINE>26</LINE></SOMA>
+  <LOOP2><FILE>part2.asm</FILE><LINE>36</LINE></LOOP2>
+  <ZERAR><FILE>part2.asm</FILE><LINE>45</LINE></ZERAR>
+  <LOOP3><FILE>part2.asm</FILE><LINE>53</LINE></LOOP3>
+ </LABELS>
+</ASSEMBLER_INFO>

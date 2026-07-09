@@ -1,0 +1,27 @@
+<ASSEMBLER_INFO>
+ <VERSION>2.2.7</VERSION>
+ <DEVICE>"ATmega328P"</DEVICE>
+ <WORKING_DIR>/home/felipe/MPLABXProjects/aula1211tarefa.X</WORKING_DIR>
+ <INCLUDE_PATH>
+  <DIR>/opt/microchip/mplabx/v6.15/packs/Microchip/ATmega_DFP/3.0.158/avrasm/inc</DIR>
+  <DIR></DIR>
+ </INCLUDE_PATH>
+ <SOURCE_FILE>main.asm</SOURCE_FILE>
+ <INCLUDED_FILES>
+  <FILE>/opt/microchip/mplabx/v6.15/packs/Microchip/ATmega_DFP/3.0.158/avrasm/inc/m328Pdef.inc</FILE>
+ </INCLUDED_FILES>
+ <OBJECT_FILES>
+  <FILE>dist/default/debug/aula1211tarefa.X.debug.obj</FILE>
+ </OBJECT_FILES>
+ <HEX_FILES>
+  <FILE>main.hex</FILE>
+ </HEX_FILES>
+ <OUTPUT_FILES>
+  <FILE>dist/default/debug/aula1211tarefa.X.debug.map</FILE>
+ </OUTPUT_FILES>
+ <LABELS>
+  <setup><FILE>main.asm</FILE><LINE>3</LINE></setup>
+  <naoPress><FILE>main.asm</FILE><LINE>12</LINE></naoPress>
+  <press><FILE>main.asm</FILE><LINE>17</LINE></press>
+ </LABELS>
+</ASSEMBLER_INFO>

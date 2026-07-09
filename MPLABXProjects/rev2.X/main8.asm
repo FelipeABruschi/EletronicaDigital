@@ -1,0 +1,80 @@
+.EQU AJUSTE = PD2
+.EQU LED = PB5
+    
+.DSEG
+.ORG SRAM_START
+    INTERVALO:	.BYTE 1
+    CONTAGEM:   .BYTE 1
+.CSEG
+   
+.ORG 0X0000
+   RJMP SETUP
+   
+.ORG 0X0002
+   RJMP BOTAO
+   
+.ORG 0X0020
+   RJMP INTER
+   
+.ORG 0X0034
+   
+SETUP:
+    CBI DDRD, AJUSTE
+    SBI PORTD, AJUSTE
+    
+    SBI DDRB, LED
+    CBI PORTB, LED
+
+    LDI R16, 2
+    STS EICRA, R16
+    
+    SBI EIMSK, 0
+    
+    LDI R16, 5
+    OUT TCCR0B, R16
+    
+    LDI R16, 1
+    STS TIMSK0, R16
+    
+    SEI
+    
+    LDI R16, 1
+    STS CONTAGEM, R16
+    
+    LDI R16, 31
+    STS INTERVALO, R16
+MAIN:
+    RJMP MAIN
+
+INTER:
+    LDS R16, CONTAGEM
+    INC R16
+    STS CONTAGEM, R16
+    
+    LDS R17, INTERVALO
+    CP R16, R17
+    BRNE FIM
+    
+    SBI PINB, LED
+    CLR R16
+    STS CONTAGEM, R16
+    
+FIM:
+    RETI
+    
+BOTAO:
+    LDS R16, INTERVALO
+    
+    SUBI R16, 6
+    
+    CPI R16, 7
+    BRSH FIM1
+    LDI R16, 31
+    
+FIM1:
+    STS INTERVALO, R16
+    
+    CLR R16
+    STS CONTAGEM, R16
+    
+    RETI

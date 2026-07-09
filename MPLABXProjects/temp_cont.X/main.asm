@@ -1,0 +1,72 @@
+.DSEG
+.ORG SRAM_START
+	CONTADOR:	.BYTE 1
+	INTERVALO:  .BYTE 1
+.CSEG
+      
+.ORG 0X0000
+  RJMP SETUP
+  
+.ORG 0X0002
+  RJMP BOTAO
+  
+.ORG 0X0020
+  RJMP TEMPCON
+  
+.ORG 0X0034
+  
+SETUP:
+    CBI DDRB, PB2
+    SBI PORTB, PB2
+    
+    LDI R16, 0X0F
+    OUT DDRD, R16
+    OUT PORTD, R16
+    
+    LDI R16, 2
+    STS EICRA, R16
+    SBI EIMSK, 0
+    
+    LDI R16, 5
+    OUT TCCR0B, R16
+    LDI R16, 1
+    STS TIMSK0, R16
+    
+    LDI R16, 31
+    STS INTERVALO, R16
+    
+    CLR R16
+    STS CONTADOR, R16
+    
+    SEI
+    
+MAIN:
+    RJMP MAIN
+    
+TEMPCON:
+    LDS R16, CONTADOR
+    LDS R17, INTERVALO
+    
+    INC R16
+    CP R16, R17
+    BRNE FIM1
+    
+    SBI PINB, 0
+    SBI PINB, 1
+    SBI PINB, 2
+    SBI PINB, 3
+    CLR R16 
+FIM1:
+    STS CONTADOR, R16
+    RETI
+    
+BOTAO:
+    LDS R16, INTERVALO
+    
+    SUBI R16, 6
+    CPI R16, 7
+    BRSH FIM2
+    LDI R16, 31
+FIM2:
+    STS INTERVALO, R16
+    RETI

@@ -1,0 +1,30 @@
+setup:
+    LDI R16, 0xFF
+    OUT DDRD, R16
+    
+    CBI DDRB, PB0
+    CBI DDRB, PB1
+    
+    SBI PORTB, PB0
+    SBI PORTB, PB1
+    
+LOOP:
+    SBIS PINB, PB0
+    RJMP AJUSTE
+    SBIS PINB, PB1
+    RJMP SELECAO
+    
+    LDI R16, 0XFF
+    OUT PORTD, R16
+    
+    RJMP LOOP
+AJUSTE:
+    LDI R16, 0X0F
+    OUT PORTD, R16
+    RJMP LOOP
+    
+SELECAO:
+    LDI R16, 0XF0
+    OUT PORTD, R16
+    RJMP LOOP
+    

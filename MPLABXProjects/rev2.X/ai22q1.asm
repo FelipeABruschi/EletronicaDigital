@@ -1,0 +1,55 @@
+.EQU ID = PD3
+.EQU RST = PD2
+    
+SETUP:
+    CBI DDRD, ID
+    CBI DDRD, RST
+    
+    LDI R16, 0X0F
+    OUT DDRB, R16
+    OUT DDRC, R16
+    
+    OUT PORTC, R16
+    CLR R16
+    OUT PORTB, R16
+
+    SBI PORTD, ID
+    SBI PORTD, RST
+    
+LOOP:
+    SBIS PIND, RST
+    RJMP RESET
+    
+    SBIS PIND, ID
+    RJMP INCDEC
+    
+    RJMP LOOP
+    
+INCDEC:
+    IN R16, PORTB
+    IN R17, PORTC
+    
+    CPI R16, 15
+    BREQ A
+    INC R16
+    DEC R17
+    RJMP UPDATE
+    
+A:
+    CLR R16
+    LDI R17, 15
+
+UPDATE:
+    OUT PORTB, R16
+    OUT PORTC, R17
+    
+    RJMP LOOP
+    
+RESET:
+    CLR R16
+    LDI R17, 15
+    
+    OUT PORTB, R16
+    OUT PORTC, R17
+    
+    RJMP LOOP

@@ -1,0 +1,51 @@
+SETUP:
+    LDI R16, 0XFF
+    OUT DDRD, R16
+    
+    CBI DDRB, PB0
+    CBI DDRB, PB1
+    
+    SBI PORTB, PB0
+    SBI PORTB, PB1
+    
+LOOP:
+    SBIC PINB, PB0
+    RJMP LOWON
+    
+LOW0FF:
+    SBI PORTD, 0
+    SBI PORTD, 1
+    SBI PORTD, 2
+    SBI PORTD, 3
+    
+    RJMP NEXT
+    
+LOWON:
+    CBI PORTD, 0
+    CBI PORTD, 1
+    CBI PORTD, 2
+    CBI PORTD, 3
+    
+NEXT:
+    SBIC PINB, PB1
+    RJMP HIGHON
+    
+HIGHOFF:
+    SBI PORTD, 4
+    SBI PORTD, 5
+    SBI PORTD, 6
+    SBI PORTD, 7
+    
+    RJMP FIM
+    
+HIGHON:
+    CBI PORTD, 4
+    CBI PORTD, 5
+    CBI PORTD, 6
+    CBI PORTD, 7
+    
+FIM:
+    RJMP LOOP
+    
+    
+    

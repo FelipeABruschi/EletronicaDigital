@@ -1,0 +1,95 @@
+.EQU ON = PD2
+.EQU OFF = PD3
+.EQU L0 = PB0
+.EQU L1 = PB1
+    
+.ORG 0X0000
+    RJMP SETUP
+
+.ORG 0X0002
+    RJMP ISR_INT0
+    
+.ORG 0X0004
+    RJMP ISR_INT1
+    
+.ORG 0X0034
+
+SETUP:
+    LDI R16, 3
+    OUT DDRB, R16
+    
+    SBI PORTB, L0
+    SBI PORTB, L1
+    
+    LDI R16, 0B11110011
+    OUT DDRD, R16
+    
+    SBI PORTD, ON
+    SBI PORTD, OFF
+    
+    LDI R16, 10
+    STS EICRA, R16
+    SBI EIMSK, 0
+    SBI EIMSK, 1
+    
+    SEI
+    
+MAIN:
+    CBI PORTB, L0
+    RCALL DELAY
+    SBI PORTB, L0
+    RCALL DELAY
+    
+    RJMP MAIN
+    
+ISR_INT0:
+    PUSH R16
+    IN R16, SREG
+    PUSH R16
+    
+    CBI PORTB, L1
+    
+    POP R16
+    OUT SREG, R16
+    POP R16
+    
+    RETI
+    
+ISR_INT1:
+    PUSH R16
+    IN R16, SREG
+    PUSH R16
+    
+    SBI PORTB, L1
+    
+    POP R16
+    OUT SREG, R16
+    POP R16
+    
+    RETI
+   
+DELAY:
+    PUSH R17
+    PUSH R18
+    PUSH R19
+    IN R19, SREG
+    PUSH R19
+
+    CLR R17
+    CLR R18
+    LDI R19, 80
+LOOP:
+    DEC R17
+    BRNE LOOP
+    DEC R18
+    BRNE LOOP
+    DEC R19
+    BRNE LOOP
+    
+    POP R19
+    OUT SREG, R19
+    POP R19
+    POP R18
+    POP R17
+    
+    RET

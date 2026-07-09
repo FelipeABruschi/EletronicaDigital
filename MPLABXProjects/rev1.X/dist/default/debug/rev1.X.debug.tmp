@@ -1,0 +1,32 @@
+<ASSEMBLER_INFO>
+ <VERSION>2.2.7</VERSION>
+ <DEVICE>"ATmega328P"</DEVICE>
+ <WORKING_DIR>/home/felipe/MPLABXProjects/rev1.X</WORKING_DIR>
+ <INCLUDE_PATH>
+  <DIR>/opt/microchip/mplabx/v6.15/packs/Microchip/ATmega_DFP/3.0.158/avrasm/inc</DIR>
+  <DIR></DIR>
+ </INCLUDE_PATH>
+ <SOURCE_FILE>tempcont.asm</SOURCE_FILE>
+ <INCLUDED_FILES>
+  <FILE>/opt/microchip/mplabx/v6.15/packs/Microchip/ATmega_DFP/3.0.158/avrasm/inc/m328Pdef.inc</FILE>
+ </INCLUDED_FILES>
+ <OBJECT_FILES>
+  <FILE>dist/default/debug/rev1.X.debug.obj</FILE>
+ </OBJECT_FILES>
+ <HEX_FILES>
+  <FILE>tempcont.hex</FILE>
+ </HEX_FILES>
+ <OUTPUT_FILES>
+  <FILE>dist/default/debug/rev1.X.debug.map</FILE>
+ </OUTPUT_FILES>
+ <LABELS>
+  <CONTAGEM><FILE>tempcont.asm</FILE><LINE>6</LINE></CONTAGEM>
+  <INTERVALO><FILE>tempcont.asm</FILE><LINE>7</LINE></INTERVALO>
+  <SETUP><FILE>tempcont.asm</FILE><LINE>21</LINE></SETUP>
+  <ISR_INT0><FILE>tempcont.asm</FILE><LINE>45</LINE></ISR_INT0>
+  <ISR_TC0B><FILE>tempcont.asm</FILE><LINE>69</LINE></ISR_TC0B>
+  <MAIN><FILE>tempcont.asm</FILE><LINE>42</LINE></MAIN>
+  <FIM_BOTAO><FILE>tempcont.asm</FILE><LINE>57</LINE></FIM_BOTAO>
+  <FIM_TEMP><FILE>tempcont.asm</FILE><LINE>86</LINE></FIM_TEMP>
+ </LABELS>
+</ASSEMBLER_INFO>
